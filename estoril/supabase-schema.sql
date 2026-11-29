@@ -238,13 +238,13 @@ begin
   'estoril_recipes','estoril_recipe_ingredients','estoril_production_orders',
   'estoril_finished_lots','estoril_audit_log'
  ] loop
-  execute format('create policy %I on public.%I for select to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid())))', t || '_member_select', t);
+  execute format('create policy %I on public.%I for select to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid())))', t || '_member_select', t);
   if t not in ('estoril_inventory_movements','estoril_audit_log') then
-   execute format('create policy %I on public.%I for insert to authenticated with check (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid())))', t || '_member_insert', t);
-   execute format('create policy %I on public.%I for update to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid()))) with check (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid())))', t || '_member_update', t);
-   execute format('create policy %I on public.%I for delete to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid())))', t || '_member_delete', t);
+   execute format('create policy %I on public.%I for insert to authenticated with check (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid())))', t || '_member_insert', t);
+   execute format('create policy %I on public.%I for update to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid()))) with check (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid())))', t || '_member_update', t);
+   execute format('create policy %I on public.%I for delete to authenticated using (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid())))', t || '_member_delete', t);
   else
-   execute format('create policy %I on public.%I for insert to authenticated with check (exists (select 1 from public.estoril_members m where m.organization_id = organization_id and m.user_id = (select auth.uid())))', t || '_member_insert', t);
+   execute format('create policy %I on public.%I for insert to authenticated with check (exists (select 1 from public.estoril_members m where m.organization_id = public.%I.organization_id and m.user_id = (select auth.uid())))', t || '_member_insert', t);
   end if;
  end loop;
 end $$;
