@@ -1,18 +1,32 @@
-# Estoril Gestão — Chocolates Estoril
+# Estoril Gestão
 
-Primeira entrega do produto de gestão operacional da fábrica artesanal.
+Plataforma de gestão integrada planejada para a Chocolates Estoril.
 
-## Conteúdo
-- `index.html`: protótipo navegável com dados fictícios e persistência local no navegador.
-- `supabase-schema.sql`: schema inicial para um projeto Supabase exclusivo da Estoril, com tabelas de estoque, fornecedores, cotações, compras, fichas técnicas, produção, lotes e trilha de auditoria.
+## Escopo do produto
+- Operação: estoque, fornecedores, cotações, compras, fichas técnicas, produção e lotes.
+- Gestão: projetos, tarefas, Kanban, responsáveis, prioridades e prazos.
+- Planejamento: calendário anual de 12 meses para campanhas, datas comemorativas, ações comerciais, produção e compromissos financeiros.
+- Financeiro: receitas, despesas, investimentos, vencimentos, centros de custo, orçamento e visão planejado x realizado.
+- Metas: objetivos por área, indicadores, responsáveis e progresso.
+- Equipe: painel compartilhado com perfis individuais e atribuição de responsabilidades.
 
-## Identidade visual
-- Azul-marinho: `#073B70`
-- Azul: `#0875A9`
-- Dourado: `#C7953E`
-- Fundo creme: `#F7F4EC`
+## Ambiente
+- Projeto Supabase isolado: `axcagcecwtmmlkzeakrq` (região São Paulo).
+- Organização: Chocolates Estoril (`chocolates-estoril`).
+- Autenticação: Edge Function `estoril-access`; convites individuais de uso único, hash no banco, cadastro com nome e senha própria e identificador de login.
+- Cada pessoa enxerga o espaço de trabalho compartilhado; as tarefas e metas podem ter responsáveis específicos.
+- Não utilizar o projeto Supabase financeiro da Tri Digital.
 
-## Importante
-O protótipo ainda não está conectado a um banco real. Os dados são demonstrativos e ficam no armazenamento local do navegador. Não inserir dados operacionais reais até provisionar um projeto Supabase separado, aplicar e testar o schema, configurar autenticação, cadastrar membros e conectar o frontend com variáveis de ambiente.
+## Arquivos
+- `index.html`: protótipo visual responsivo. Os cadastros e indicadores apresentados são dados fictícios locais, apenas para demonstração; ainda não são sincronizados com o banco.
+- `supabase-schema.sql`: estrutura inicial de operação e estoque.
+- `company-management.sql`: estrutura complementar de equipe, convites, tarefas, metas, financeiro e calendário.
 
-O projeto financeiro pessoal existente não deve ser reutilizado como banco da Estoril.
+## Próximas etapas
+1. Conectar o frontend ao Supabase e substituir os dados locais de demonstração por consultas autenticadas.
+2. Criar interface de administração para emitir, atribuir função e revogar convites.
+3. Refinar permissões por perfil e aprovações financeiras.
+4. Publicar o ambiente de demonstração e validar com a equipe Estoril.
+5. Configurar armazenamento de documentos e anexos.
+
+**Importante:** não cadastrar informações operacionais reais no protótipo local. A versão apresentada ainda não é o sistema operacional final.
