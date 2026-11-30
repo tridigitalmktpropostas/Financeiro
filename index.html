@@ -233,7 +233,7 @@ function renderPriceHistory(){
  const productEl=$('priceProductFilter');if(productEl)productEl.innerHTML='<option value="">Todos os produtos</option>'+products.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
  if(productEl&&products.some(p=>p.id===productFilter))productEl.value=productFilter;
  fillSelect('priceCategoryFilter',categories,'Todas as categorias',categoryFilter);
- const filteredProducts=products.filter(p=>(!productFilter||p.id===productFilter)&&(!categoryFilter||(p.category||'Sem categoria')===categoryFilter)&&(!search||(p.name+' '+(p.category||'')).toLocaleLowerCase('pt-BR').includes(search)));
+ const filteredProducts=products.filter(p=>(!productFilter||p.id===productFilter)&&(!categoryFilter||(p.category||'Sem categoria')===categoryFilter));
  $('priceProductCount').textContent=filteredProducts.length+' de '+products.length+' produtos';
  $('priceRows').innerHTML=filteredProducts.map(p=>{
   const history=obs.filter(o=>o.product_id===p.id&&(!from||o.purchase_date>=from)&&(!to||o.purchase_date<=to)&&(!search||(p.name+' '+(p.category||'')+' '+(o.store_name||'')).toLocaleLowerCase('pt-BR').includes(search))).sort((a,b)=>b.purchase_date.localeCompare(a.purchase_date)||String(b.created_at||'').localeCompare(String(a.created_at||'')));
